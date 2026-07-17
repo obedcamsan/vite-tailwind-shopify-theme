@@ -1,0 +1,20 @@
+{% liquid
+  assign width = width | default: 200
+  assign quality = quality | default: 70
+  assign position = position | default: 'c'
+  assign color = color | default: 'ffffff'
+%}
+{%- capture src -%}
+{{ url }}?w={{ width }}{% if height %}&h={{ height }}{% endif %}&quality={{ quality }}&position={{ position }}&color={{ color }}
+{%- endcapture -%}
+{% if return_src %}
+  {{- src | strip -}}
+{% else %}
+  <img
+    alt='{{  alt  }}'
+    width='{{width}}'
+    height='auto'
+    src='{{ src | strip}}'
+    {{ attributes }}
+  >
+{% endif %}

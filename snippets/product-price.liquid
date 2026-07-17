@@ -1,0 +1,18 @@
+
+<div class="price-block" id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+ <div class="price">
+   {{ product.price | money }}
+ </div>
+ {% if product.compare_at_price %}
+   <div class="compare-at-price">
+     <div class="price">{{ product.compare_at_price | money }}</div>
+     {% liquid 
+       assign price = product.price | times: 100
+       assign compare_at_price = product.compare_at_price
+       assign discount = price | divided_by: compare_at_price
+       assign discount = 100 | minus: discount
+     %}
+     <div class="discount">{{ discount }}% OFF</div>
+   </div>
+ {% endif %}
+</div>

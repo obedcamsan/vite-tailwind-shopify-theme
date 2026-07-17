@@ -1,0 +1,39 @@
+<navigation-drawer class="z-50">
+ <div class="navigation-drawer">
+  <div class="flex w-full p-4 flex-row-reverse h-14 items-center">    
+   <button-close-navigation>
+    {% render 'icons', icon:'icon-close' %}
+   </button-close-navigation>
+  </div>
+  <nav id="drawer-menu" class="drawer-menu no-scrollbar">
+    <ul>
+      {% for link in linklists[menu].links %}
+        <li>
+          {% if link.links.size > 0 %}
+            <span class="submenu-toggle" aria-expanded="false">{{ link.title }} {% render 'icons', icon: 'icon-angle', width: 10 %}</span>
+            <ul class="submenu hidden">
+              {% for sublink in link.links %}
+               {% if sublink.links.size > 0 %}
+                <span class="submenu-toggle" aria-expanded="false">{{ sublink.title }} {% render 'icons', icon: 'icon-angle', width: 10 %}</span>
+                <ul class="submenu hidden">
+                 {% for sub_sublink in sublink.links %}
+                  <li><a href="{{ sub_sublink.url }}">{{ sub_sublink.title }}</a></li>
+                 {% endfor %}   
+                </ul>
+               {% else %}
+                <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+               {% endif %}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if feature_image %}
+     {{ feature_image | image_url: width: 900 | image_tag: class: 'feature-img', loading: 'lazy', widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946' }}
+    {% endif %}
+  </nav>
+</div>
+</navigation-drawer>

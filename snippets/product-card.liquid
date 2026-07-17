@@ -1,0 +1,60 @@
+<product-card>
+ <div class="product-card__figure">
+
+  <product-card-slider class="product-card__media" data-instant loading="lazy">
+    <a href="{{ product.url }}" >
+    {%- for media in product.media -%}
+      {% if forloop != 1 and forloop != 2 %}
+       <div class="product-card__image">
+        {{- media | image_url: width: product.featured_media.width | image_tag: class: 'product-img' -}}
+       </div>
+      {% endif %}
+    {%- endfor -%}
+    </a>
+    {%- if show_quick_buy and product.available -%}
+      <button class="add-to-cart-btn">
+        {% render 'icons', icon: 'icon-plus', width: 16 %} 
+      </button>
+      <product-form>
+        <button class="close-quick-to-buy">
+          {% render 'icons', icon: 'icon-less', width: 16 %} 
+        </button>    
+        {%- form 'product', product -%}
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <variant-picker class="flex space-y-6 my-6">
+            {% render 'variant-picker', product: product %}
+          </variant-picker>           
+          <button type="submit" class="product-card__quick-add-button">
+            AGREGAR A LA BOLSA
+          </button>
+        {%- endform -%}
+      </product-form>
+    {%- endif -%}  
+  </product-card-slider>
+
+  <div class="product-card__info">
+   <div class="product-card-title">
+    <a href="{{ product.url }}">{{ product.title }}</a>
+   </div>
+   <div class="product-card-price">
+    <div class="compare-at-price">
+     {% if product.compare_at_price %}
+      <div class="price">{{ product.compare_at_price | money }}</div>
+      {% liquid 
+      assign price = product.price | times: 100
+      assign compare_at_price = product.compare_at_price
+      assign discount = price | divided_by: compare_at_price
+      assign discount = 100 | minus: discount
+      %}
+      <div class="discount">{{ discount }}% OFF</div>
+     {% endif %}
+    </div>
+    <div class="price">
+     {{ product.price | money }}
+    </div>
+   </div>
+  </div>
+
+ </div>
+</product-card>

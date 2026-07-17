@@ -1,0 +1,81 @@
+{{ 'cart-drawer.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart-drawer.min.js' | asset_url }}" defer="defer"></script>
+
+<cart-drawer class="z-50 {% if cart == empty %} is-empty{% endif %}">
+  <div class="cart-drawer">
+    <div class="flex w-full p-4 flex-row-reverse justify-end h-14 items-center gap-x-8 border-b border-gray-200 ">
+      <strong class="text-lg font-medium text-gray-900">{{ 'sections.cart.title' | t }}</strong>
+      <button-close-cart>
+        {% render 'icons', icon:'icon-close' %}
+      </button-close-cart>
+    </div>
+    <div id="cart-empty" class="flex w-full text-center p-6 {% unless cart == empty %} hidden {% endunless %}">
+      {{ 'sections.cart.empty' | t }}
+    </div>
+    <div id="cart-line-items" class="line-items no-scrollbar {% if cart == empty %} hidden {% endif %}">
+      {%- for item in cart.items -%}
+        <cart-items data-index="{{ item.index | plus: 1 }}" class="flex py-6 w-full" >
+          <a href="{{ item.url }}" class="size-16 shrink-0 overflow-hidden rounded-md border border-gray-200">
+            {{ item.image  | image_url: width: 900 | image_tag: class: 'line-item-img size-full object-cover', loading: 'lazy', widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946' }}
+          </a>
+
+          <div class="ml-4 flex w-full flex-row">
+            <div class="flex w-full flex-col">
+              <div class="flex justify-between flex-row text-base font-medium text-gray-900">
+                <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                <remove-item item="{{ item.id }}" class="flex justify-center items-center px-4 -mt-4 cursor-pointer">
+                  {% render 'icons', icon:'icon-close', width: 16 %}
+                </remove-item>
+              </div>
+              {% if settings.show_cart_vendor %}                
+                <p class="mt-1 text-sm text-gray-500">{{ item.product.vendor }}</p>
+              {% endif %}
+              <div class="flex justify-between">
+                <p class="mt-1">{{ item.price | money }}</p>
+                <div class="">
+                  <div class="relative flex items-center max-w-[8rem]">
+                    <button type="button" item-id="{{ item.id }}" decrement-button id="decrement-button-{{ item.id }}" data-input-counter-decrement="quantity-input" class="border text-black border-gray-300 rounded-s-md h-9 w-9 flex justify-center items-center">
+                      {% render 'icons', icon: 'icon-less', width: 10 %}
+                    </button>
+                    <input type="number" data-index="{{ item.index | plus: 1 }}" value="{{ item.quantity }}" item-id="{{ item.id }}" id="quantity-input-{{ item.id }}" quantity-input data-input-counter aria-describedby="helper-text-explanation" class="quantity-input border border-gray-300 bg-white h-9 w-9 text-center text-gray-900 text-sm" disabled />
+                    <button type="button" item-id="{{ item.id }}" increment-button id="increment-button-{{ item.id }}" data-input-counter-increment="quantity-input" class="border text-black border-gray-300 rounded-e-md h-9 w-9 flex justify-center items-center">
+                      {% render 'icons', icon: 'icon-plus', width: 10 %}
+                    </button>
+                 </div>
+                </div>
+              </div>
+              <small item-error class="w-full bg-red-900 text-white mt-2"></small>
+            </div>
+          </div>
+        </cart-items>
+      {%- endfor -%}
+    </div>
+    <div id="cart-summary" class="flex w-full p-4 flex-col {% if cart == empty %} hidden {% endif %}">
+       <div class="flex w-full">
+        <div class="flex w-1/2">
+          {{ 'sections.cart.headings.total' | t }}
+        </div>
+        <div class="flex w-1/2 justify-end">
+          <strong total-price>{{ cart.total_price | money }}</strong>
+        </div>
+       </div>
+       <div class="flex w-full mt-4">
+        <p>{{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_with_policy_html' |t }}</p>
+       </div>
+    </div>
+    {%- if settings.free_shipping_progress_bar != blank -%}
+      <div class="flex w-full p-4 {% if cart == empty %} hidden {% endif %}" >
+        {% render 'shipping-progress-bar' %}
+      </div>
+    {%- endif -%}
+    <div id="cart-buttons" class="flex flex-col p-4 {% if cart == empty %} hidden {% endif %}">
+      <a href="/checkout" class="to-checkout w-full p-4 flex justify-center items-center">
+        {{ 'sections.cart.checkout' | t }}
+      </a>
+      <div class="w-full gap-x-4 flex justify-center items-center">
+        <a href="/cart" class="extra-link">Ir al Carrito</a>
+        <a href="/collections/all" class="extra-link">Seguir comprando</a>
+      </div>
+    </div>
+  </div>
+</cart-drawer>

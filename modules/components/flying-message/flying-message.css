@@ -1,0 +1,70 @@
+flying-message {
+ position: fixed;
+ top: 50%;
+ transform: translateY(-50%);
+ right: 0;
+}
+
+flying-message .flying-message-inside{
+ display: flex;
+ flex-direction: column;
+ align-items: flex-end;
+ font-size: 1.25rem;
+}
+
+flying-message .flying-message-inside .flying-message-heder{
+  display: flex;
+  flex-direction: row;
+  background: rgba(255, 255, 255, .8);
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px 0px 0px 10px;
+  padding: 1rem;
+}
+
+flying-message .flying-message-inside .flying-message-heder .flying-message-image{
+ cursor: pointer;
+ transition: 0.3s ease-in-out;
+}
+
+flying-message.active .flying-message-inside .flying-message-heder{
+ border-radius: 15px 0px 0px 0px;
+  padding-left: 3rem;
+}
+
+flying-message .flying-message-inside .flying-message-heder .title{
+ display: none;
+}
+
+flying-message.active .flying-message-inside .flying-message-heder .title{
+ display: flex;
+}
+
+flying-message .flying-message-inside .flying-message-content{
+ display: flex;
+ background: rgba(255, 255, 255, .8);
+ flex-direction: column;
+ border-radius: 6px 0px 0px 6px;
+ padding: 1.5rem;
+ transform: translateX(100%);
+ transition: 0.5s ease-in-out;
+}
+
+flying-message.active .flying-message-inside .flying-message-content{
+ transform: translateX(0);
+}
+
+flying-message .flying-message-inside .flying-message-content .message{
+  display: flex;
+  gap: 0.5rem;
+}
+
+flying-message .flying-message-inside .flying-message-content .message span {
+  width: 260px;
+}
+
+flying-message .flying-message-inside img {
+ width: auto;
+ height: 24px;
+}

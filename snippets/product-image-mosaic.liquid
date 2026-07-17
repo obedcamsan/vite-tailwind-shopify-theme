@@ -1,0 +1,37 @@
+<product-image-mosaic client:idle data-section-id='image-mosaic-{{ section.id }}'>
+  {% liquid
+    # Render the main variant image
+    if variant
+      # Options for a valid variant have been chosen
+      if variant.featured_image != blank
+        # The variant has an image
+        assign main_image = variant.featured_image
+      else
+        # The variant has no image
+        if product.featured_image != blank
+          # The product has an image
+          assign main_image = product.featured_image
+        endif
+      endif
+    endif
+  %}
+
+  <div class='main-image'>
+    {{ main_image | image_url: width: 1000 | image_tag: alt: main_image.alt, lazy_load: true }}
+  </div>
+  <div class='image-thumbnails no-scrollbar' data-image-thumbnails>
+    {{ main_image | image_url: width: 1000 | image_tag: alt: main_image.alt, lazy_load: true, media_id: media.id, image-i: 0, class: 'active' }}
+    {% assign image_i = 1 %}
+    {% for media in product.images %}
+      {% if main_image.id != media.id %}
+        {{ media | image_url: width: 1000 | image_tag: alt: main_image.alt, lazy_load: true, image-i: image_i  }}
+        {% assign image_i = image_i | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="dots">
+    {% for media in product.images %}
+      <button class="dot {% if forloop.index0 == 0 %} active {% endif %}" image-i="{{ forloop.index0 }}"></button>
+    {% endfor %}
+  </div>
+</product-image-mosaic>

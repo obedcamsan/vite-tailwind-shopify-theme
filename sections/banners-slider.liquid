@@ -1,0 +1,213 @@
+{{ 'banners-slider.min.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+{%- liquid
+
+  assign products_to_display = section.blocks.size
+
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile and products_to_display > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+
+  assign columns_desktop = section.settings.columns_desktop
+
+  if columns_desktop > section.blocks.size
+    assign columns_desktop = section.blocks.size
+  endif
+
+  assign columns_mobile = section.settings.columns_mobile
+
+  assign show_desktop_slider = false
+  if section.settings.enable_desktop_slider and products_to_display > section.settings.columns_desktop
+    assign show_desktop_slider = true
+  endif
+-%}
+
+<section class="featured-banners {{ section.settings.section_direction }}" style=" {% if section.settings.section_direction == 'flex-row' %} --products-per-row: {{ columns_mobile }}; {% else %} --products-per-row: {{ columns_desktop }}; {% endif %} --products-per-row-mobile: {{ columns_mobile }}; --description-gap: {{section.settings.description_gap}}px; --mobile-description-gap: {{section.settings.mobile_description_gap}}px">
+  <banners-slider
+    class="banners-wrap {% if show_desktop_slider %} desktop-slider {% endif %} {% if show_mobile_slider %} mobile-slider {% endif %}"
+    {% if section.settings.section_direction == 'flex-row' %}
+    banners-desktop="{{ columns_mobile }}"
+    {% else %}
+    banners-desktop="{{ columns_desktop }}"
+    {% endif %}
+    banners-mobile="{{ columns_mobile }}">
+    <div class="banners-slider {% if show_desktop_slider %} desktop-slider {% endif %} {% if show_mobile_slider %} mobile-slider {% endif %}">
+      {%- for block in section.blocks -%}
+        {% assign banner_url = block.settings.slide_link %}
+        <banner {{ block.shopify_attributes }}>
+          {% if banner_url %}
+            <a href="{{ banner_url }}">
+              {% render 'banner-inside-slider', block: block %}
+            </a>
+          {% else %}
+            {% render 'banner-inside-slider', block: block %}
+          {% endif %}
+        </banner>
+      {%- endfor -%}
+    </div>
+    <div class="banners-dots">
+      {%- for block in section.blocks -%}
+        <button class="dot" i="{{ forloop.index0 }}"></button>
+      {%- endfor -%}
+    </div>
+  </banners-slider>
+</section>
+
+
+{% schema %}
+  {
+    "name": "Banners Slider",
+    "tag": "section",
+    "disabled_on": {
+      "groups": ["header", "footer"]
+    },
+    "class": "banners-slider-section",
+    "settings": [
+      {
+        "type": "range",
+        "id": "slide_height",
+        "label": "Slide Height",
+        "min": 100,
+        "max": 1000,
+        "step": 50,
+        "unit": "px",
+        "default": 700
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_square",
+        "label": "Mobile Slides Square View",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_top",
+        "default": 36
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_bottom",
+        "default": 36
+      }, {
+        "type": "range",
+        "id": "columns_desktop",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "default": 4,
+        "label": "Number of columns on desktop"
+      }, {
+        "type": "checkbox",
+        "id": "show_view_all",
+        "default": true,
+        "label": "Enable \"View all\" if collection has more products than shown"
+      }, {
+        "type": "select",
+        "id": "view_all_style",
+        "label": "\"View all\" style",
+        "options": [
+          {
+            "value": "link",
+            "label": "t:sections.featured-collection.settings.view_all_style.options__1.label"
+          }, {
+            "value": "outline",
+            "label": "t:sections.featured-collection.settings.view_all_style.options__2.label"
+          }, {
+            "value": "solid",
+            "label": "t:sections.featured-collection.settings.view_all_style.options__3.label"
+          }
+        ],
+        "default": "solid"
+      }, {
+        "type": "checkbox",
+        "id": "enable_desktop_slider",
+        "label": "Enable carousel on desktop",
+        "default": true
+      }, {
+        "type": "header",
+        "content": "Mobile Layout"
+      }, {
+        "type": "select",
+        "id": "columns_mobile",
+        "default": "2",
+        "label": "Number of columns on mobile",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 Column"
+          }, {
+            "value": "2",
+            "label": "2 Columns"
+          }, {
+            "value": "3",
+            "label": "3 Columns"
+          }
+        ]
+      }, {
+        "type": "range",
+        "id": "mobile_description_gap",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Mobile Description Gap",
+        "default": 36
+      }, {
+        "type": "checkbox",
+        "id": "swipe_on_mobile",
+        "default": false,
+        "label": "Enable swipe on mobile"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Slide"
+          }, {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "900x900px Recommended Size"
+          }, {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Image",
+            "info": "900x900px Recommended Size"
+          }, {
+            "type": "url",
+            "id": "slide_link",
+            "label": "Slide Link"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Banners Slider"
+      }
+    ]
+  }
+{% endschema %}

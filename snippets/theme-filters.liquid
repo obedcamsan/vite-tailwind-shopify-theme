@@ -1,0 +1,152 @@
+{%- liquid
+  if template.name == 'collection'
+    assign filters = collection.filters
+  elsif template == 'search'
+    assign filters = search.filters
+  endif
+-%}
+
+<theme-filters id="theme-filters" class='theme-filters' trigger-btn='#filters-btn' data-theme-filters client:idle popover>
+  <div class='theme-filters-accordion text-base' data-filters-toggle >
+    <button class='btn-close'  popovertarget='theme-filters' popovertargetaction='hide'>
+      {% render 'icons', icon: 'icon-close' %}
+    </button>
+    <div class='filters-title-wrapper'>
+      <h2 class='filters-title heading-s bold'>{{ 'products.facets.head' | t }}</h2>
+    </div>
+
+    <form class='filter-form' data-filters-form data-slot='theme-filters'>
+      <input type='hidden' name='type' value='product'>
+      {% if template == 'search' %}
+        <input type='hidden' name='q' value='{{ search.terms | escape }}'>
+      {% endif %}
+
+      <accordion-element>
+        <details class='theme-filters-group'>
+          <summary class="filter-group-title body-l bold">
+            <span>{{ 'products.facets.sort_by_label' | t }}</span>
+            <div class='filter-group-actions'>              
+              <span class='filter-group-icon'>{% render 'icons', icon: 'icon-angle' %}</span>
+            </div>
+          </summary>
+          <content class="flex flex-col">
+            {% if template.name == 'collection' %}
+              {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+              
+              {% for option in collection.sort_options %}
+                <label class="w-full" for='option-{{ option.value | handleize }}-{{ forloop.index }}'>
+                  <input type="radio" name="sort-by" value='{{ option.value }}' {% if option.value == sort_by %} checked {% endif %} >
+                  <span>{{ option.name }}</span>
+                </label>
+              {% endfor %}
+            {% else %}
+              {% assign sort_by = search.sort_by | default: 'relevance' %}
+              {% for option in search.sort_options %}
+                <label class="w-full" for='option-{{ option.value | handleize }}-{{ forloop.index }}'>
+                  <input type="radio" name="sort-by" value='{{ option.value }}' {% if option.value == sort_by %} checked {% endif %} >
+                  <span>{{ option.name }}</span>
+                </label>
+              {% endfor %}
+            {% endif %}
+          </content>
+        </details>
+        
+      </accordion-element>
+
+      {%- for filter in filters -%}
+        <details class='theme-filters-group' data-filter-group>
+          <summary class='filter-group-title body-l bold'>
+            <span>{{ filter.label }}</span>
+            <div class='filter-group-actions' data-slot='filter-group-actions-{{- filter.param_name -}}'>
+              {% liquid
+                assign has_active_filters = false
+                if filter.type == 'price_range'
+                  if filter.max_value.value != blank and filter.min_value.value != blank
+                    assign has_active_filters = true
+                  endif
+                else
+                  if filter.active_values.size != 0
+                    assign has_active_filters = true
+                  endif
+                endif
+              %}
+              {% if has_active_filters %}
+                <a class='btn-unstyled btn-link body' href='{{ filter.url_to_remove }}' data-remove-filter-group>
+                  {{ 'products.facets.clear_filter' | t }}
+                </a>
+              {% endif %}
+              <span class='filter-group-icon'>{% render 'icons', icon: 'icon-angle' %}</span>
+            </div>
+          </summary>
+
+          <div class='filter-group-display' data-slot='filter-group-contents_{{ forloop.index0 }}'>
+            {%- case filter.type -%}
+              {%- when 'boolean', 'list' -%}
+                <ul class='filter-group-list'>
+                  {%- for filter_value in filter.values -%}
+                    <li class='body theme-filters-item checkbox-filter'>
+                      <label for='Filter-{{ filter.param_name }}-{{ forloop.index }}'>
+                        <input
+                          type='checkbox'
+                          name='{{ filter_value.param_name }}'
+                          value='{{ filter_value.value }}'
+                          id='Filter-{{ filter.param_name }}-{{ forloop.index }}'
+                          {% if filter_value.active -%}
+                            checked
+                          {%- endif %}
+                          {% if filter_value.count == 0 and filter_value.active == false -%}
+                            disabled
+                          {%- endif %}
+                        >
+                        <span>{{ filter_value.label }} ({{ filter_value.count }})</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'price_range' -%}
+                {% assign range_max = filter.range_max | divided_by: 100 %}
+                {% assign min_value = filter.min_value.value | default: 0 | divided_by: 100 %}
+                {% assign max_value = filter.max_value.value | default: filter.range_max | divided_by: 100 %}
+
+                <div class='price-range-input-wrapper'>
+                  <range-input data-range-min='0'>
+                    <div class='range'>
+                      <div class='range-slider'>
+                        <span class='range-selected'></span>
+                      </div>
+                      <div class='range-input'>
+                        <input
+                          type='range'
+                          class='min'
+                          name='{{ filter.min_value.param_name }}'
+                          min='0'
+                          max='{{ range_max }}'
+                          value='{{ min_value }}'
+                          step='10'
+                        >
+                        <input
+                          type='range'
+                          class='max'
+                          min='0'
+                          name='{{ filter.max_value.param_name }}'
+                          max='{{ range_max }}'
+                          value='{{ max_value }}'
+                          step='10'
+                        >
+                      </div>
+                    </div>
+                    <div class='range-values'>
+                      <span class='body' data-min-value-label>{{ filter.min_value.value | default: 0 | money }}</span>
+                      <span class='body' data-max-value-label>
+                        {{- filter.max_value.value | default: filter.range_max | money -}}
+                      </span>
+                    </div>
+                  </range-input>
+                </div>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </form>
+  </div>
+</theme-filters>

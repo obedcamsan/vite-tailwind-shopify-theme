@@ -1,0 +1,245 @@
+@import "./global/";
+
+iframe {
+  max-width: 100%;
+}
+
+html {
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+}
+
+header {
+  font-size: 12px;
+  line-height: 1;
+}
+
+details:not([open]) > summary [minus] {
+  @apply hidden;
+}
+
+details[open] > summary [minus] {
+  @apply block;
+}
+
+details:not([open]) > summary [plus] {
+  @apply block;
+}
+
+details[open] > summary [plus] {
+  @apply hidden;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+textarea {
+  resize: none;
+}
+
+::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.effectiveAppsWiggle {
+  display: none !important;
+}
+
+accordion-element {
+  display: block;
+  width: 100%;
+}
+
+accordion-element > details {
+  width: 100%;
+}
+
+@media (min-width: 990px) {
+  .footer_block accordion-element > details > content {
+    display: none;
+  }
+
+  .footer_block accordion-element > details summary > .angle {
+    display: none;
+  }
+}
+
+@media (max-width: 990px) {
+  accordion-element {
+    display: flex;
+    align-items: center;
+    align-content: center;
+  }
+  accordion-element > details summary > .angle {
+    display: flex;
+  }
+  accordion-element > details > content {
+    display: block;
+  }
+  accordion-element > details summary > desktop-content {
+    display: none;
+  }
+  accordion-element > details summary {
+    cursor: pointer;
+  }
+}
+
+accordion-element > details > content ul {
+  list-style: inside;
+}
+
+input:is([type="checkbox"], [type="radio"]) {
+  width: 15px;
+  height: 15px;
+  aspect-ratio: 1;
+  margin: 5px;
+}
+
+section.my-account {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1360px;
+}
+
+popup-element {
+  align-items: center;
+  background: none;
+  border: 0;
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  left: 0;
+  top: 0;
+  width: 100vw;
+}
+
+popup-element:popover-open {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  left: 0;
+  position: fixed;
+  top: 0;
+  z-index: 10000;
+  background: none;
+}
+
+popup-element .inside-popup {
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vh;
+  padding: 20px;
+  position: relative;
+  text-align: left;
+  width: 100%;
+  min-height: 200px;
+  overflow-y: scroll;
+}
+
+popup-element .inside-popup .close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+@media (max-width: 990px) {
+  popup-element {
+    width: 100%;
+  }
+  main#MainContent {
+    margin-top: 5rem;
+  }
+}
+
+.range-slider {
+  background-color: #f0f0f0;
+  border-radius: 2px;
+  height: 4px;
+  position: relative;
+}
+
+.range-selected {
+  background-color: #9bc3c5;
+  border-radius: 5px;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  right: 100%;
+}
+
+.range-input {
+  position: relative;
+}
+
+.range-input input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: none;
+  height: 4px;
+  pointer-events: none;
+  position: absolute;
+  top: -5px;
+  width: 100%;
+}
+
+.range-input input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border: 2px solid #9bc3c5;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 20px;
+  pointer-events: auto;
+  width: 20px;
+}
+
+.range-input input::-moz-range-thumb {
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border: 2px solid #9bc3c5;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 20px;
+  pointer-events: auto;
+  width: 20px;
+}
+
+.range-values {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}

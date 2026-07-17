@@ -1,0 +1,9 @@
+
+<a href="{{ collection.url }}" collection-card class="flex w-full flex-col gap-6 hover:opacity-80">
+ <div class="collection-img-grid relative overflow-hidden w-full aspect-square">
+  {{ collection.featured_image | image_url: width: collection.featured_image.width | image_tag: class: 'collection-img' }}
+ </div>
+ <h3 class="w-full">
+  {{ collection.title }}
+ </h3>
+</a>

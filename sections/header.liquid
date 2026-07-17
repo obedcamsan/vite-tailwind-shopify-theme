@@ -1,0 +1,237 @@
+{{ 'header.min.css' | asset_url | stylesheet_tag }}
+{{ 'navigation-drawer.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'header.min.js' | asset_url }}" defer="defer"></script>
+
+<style>
+  :root {
+    --padding-top: {{ section.settings.padding_top }}px;
+    --padding-bottom: {{ section.settings.padding_bottom }}px;
+    --padding-mobile-top: {{ section.settings.padding_top | times: 0.33 }}px;
+    --padding-mobile-bottom: {{ section.settings.padding_bottom | times: 0.33 }}px;
+    --margin-bottom: {{ section.settings.margin_bottom }}px;
+    --logo-position: {{ section.settings.logo_position }};
+    --mobile-logo-position: {{ section.settings.mobile_logo_position }};
+    --mobile-logo-width: {{ settings.mobile_logo_width  }}px;
+  }
+</style>
+
+{% if section.settings.menu %}
+  {% render 'navigation-drawer', menu: section.settings.menu, feature_image: section.settings.feature_image %}
+{% endif %}
+
+<sticky-scroll threshold="150"></sticky-scroll>
+<header {% if section.settings.sticky_header_type %} class="sticky-header" {% endif %} >
+  <div class="header-wrapper">
+    <div class="header-menu-drawer-container flex {% unless section.settings.menu_type_desktop == 'drawer' %} lg:hidden {% endunless %}">
+      <button-navigation>
+        {% render 'icons', icon:'icon-hamburger' %}
+      </button-navigation>
+    </div>
+    <div class="header-logo-container" >
+      <h1>
+        <a href="{{ routes.root_url }}" class="header-logo-link">
+          {% if settings.logo %}
+            {{ settings.logo | image_url: width: settings.logo_width | image_tag: class: 'logo-img', loading: 'lazy', widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'  }}
+          {% else %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
+      </h1>
+    </div>
+    <div class="header-links-container">
+      <ul>
+        <li>
+          <search-header-button>
+            {% render 'icons', icon:'icon-search' %}
+            {% render 'icons', icon:'icon-close' %}
+          </search-header-button>
+        </li>
+        <li>          
+            <account-menu title="{% if customer %}{{ 'customer.account_fallback' | t  }}{% else %}{{ 'customer.log_in' | t }}{% endif %}">
+              {% render 'icons', icon:'icon-account' %}
+              <ul>
+                <li>
+                  <a href="/account/" title="{% if customer %}{{ 'customer.account_fallback' | t  }}{% else %}{{ 'customer.log_in' | t }}{% endif %}">
+                    {% render 'icons', icon:'icon-account' %}
+                    <span>{% if customer %}{{ 'customer.account_fallback' | t  }}{% else %}{{ 'customer.log_in' | t }}{% endif %}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/account/register" title="{% if customer %}{{ 'customer.account_fallback' | t  }}{% else %}{{ 'customer.log_in' | t }}{% endif %}">
+                    {% render 'icons', icon:'icon-account-plus' %}
+                    <span>{{ 'customer.login_page.create_account' | t }}</span>
+                  </a>
+                </li>
+              </ul>
+            </account-menu>
+        </li>
+        <li>
+          {% if settings.cart_type == 'drawer' and template != 'cart'%}
+            <cart-drawer-button>
+              {% render 'icons', icon: 'icon-shopbag' %}
+            </cart-drawer-button>
+          {% else %}
+            <a href="/cart">
+              {% render 'icons', icon:'icon-shopbag' %}
+            </a>
+          {% endif %}
+        </li>
+      </ul>
+    </div>
+  </div>  
+  {% unless section.settings.menu_type_desktop == 'drawer' %}
+    <div class="header-navigation-wrapper lg:flex hidden">
+      {% render 'header-menu', menu: section.settings.menu %}
+    </div>    
+  {% endunless %}
+</header>
+
+{% render 'search-drawer' %}
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if settings.logo %}
+      "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    "sameAs": [
+      {{ settings.social_twitter_link | json }},
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_pinterest_link | json }},
+      {{ settings.social_instagram_link | json }},
+      {{ settings.social_tiktok_link | json }},
+      {{ settings.social_tumblr_link | json }},
+      {{ settings.social_snapchat_link | json }},
+      {{ settings.social_youtube_link | json }},
+      {{ settings.social_vimeo_link | json }}
+    ],
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "select",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.mobile_logo_position.options__1.label"
+        },
+        {
+          "value": "normal",
+          "label": "t:sections.header.settings.mobile_logo_position.options__2.label"
+        }
+      ],
+      "default": "normal",
+      "label": "t:sections.header.settings.logo_position.label",
+      "info": "t:sections.header.settings.logo_help.content"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "select",
+      "id": "menu_type_desktop",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:sections.header.settings.menu_type_desktop.options__1.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.header.settings.menu_type_desktop.options__3.label"
+        }
+      ],
+      "default": "drawer",
+      "label": "t:sections.header.settings.menu_type_desktop.label",
+      "info": "t:sections.header.settings.menu_type_desktop.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header_type",
+      "label": "t:sections.header.settings.sticky_header_type.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.mobile_layout.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.header.settings.margin_bottom.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 20
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "Drawer Menu Feature Img"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

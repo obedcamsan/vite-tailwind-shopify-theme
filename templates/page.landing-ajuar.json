@@ -1,0 +1,188 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_slider_NjRqc7": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_MafnLg": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MafnLg"
+      ],
+      "settings": {
+        "slide_height": 350,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "hero_slider_K7qAj7": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_7VDGKP": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_7VDGKP"
+      ],
+      "settings": {
+        "slide_height": 200,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "hero_slider_nzBpy9": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_PJWzzY": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_PJWzzY"
+      ],
+      "settings": {
+        "slide_height": 200,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "banners_slider_wT8D3e": {
+      "type": "banners-slider",
+      "blocks": {
+        "slide_UEjD3h": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_xnECxT": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_q7GiJg": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_UEjD3h",
+        "slide_xnECxT",
+        "slide_q7GiJg"
+      ],
+      "settings": {
+        "slide_height": 700,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "2",
+        "mobile_description_gap": 36,
+        "swipe_on_mobile": false
+      }
+    },
+    "banners_slider_xKQfFa": {
+      "type": "banners-slider",
+      "blocks": {
+        "slide_eYPcp9": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "#"
+          }
+        },
+        "slide_8HgBet": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_EAq7V7": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_eYPcp9",
+        "slide_8HgBet",
+        "slide_EAq7V7"
+      ],
+      "settings": {
+        "slide_height": 100,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "2",
+        "mobile_description_gap": 36,
+        "swipe_on_mobile": false
+      }
+    },
+    "featured_collection_MrFTnc": {
+      "type": "featured-collection",
+      "settings": {
+        "description_gap": 36,
+        "collection": "ajuares",
+        "description_align": "items-center",
+        "section_direction": "flex-col",
+        "products_to_show": 20,
+        "columns_desktop": 2,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "2",
+        "mobile_description_gap": 36,
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "hero_slider_NjRqc7",
+    "hero_slider_K7qAj7",
+    "hero_slider_nzBpy9",
+    "banners_slider_wT8D3e",
+    "banners_slider_xKQfFa",
+    "featured_collection_MrFTnc"
+  ]
+}

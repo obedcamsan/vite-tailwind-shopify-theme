@@ -1,0 +1,151 @@
+{{ 'footer.min.css' | asset_url | stylesheet_tag }}
+
+<style>
+  :root {
+    --background-color: {{ section.settings.color_background }};
+  }
+</style>
+
+<footer>
+  <h2 id="footer-heading" class="sr-only">Footer</h2>
+  <div class="w-auto mx-auto py-12 lg:py-16">
+    <div class="footer-container">
+      {%- for block in section.blocks -%}
+        <div class="footer_block {{ block.type }}" {{ block.shopify_attributes }} >
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'footer-menu' -%}
+            {% render 'footer-menu', block_title: block.settings.block_title, links: block.settings.menu %}
+          {%- when 'footer-menu-s-link' -%}
+            {% render 'footer-menu', block_title: block.settings.block_title, links: block.settings.menu %}
+            {% render 'social-footer' %}
+          {%- when 'newsletter' -%}
+            {% render 'footer-newsletter', block_settings: block.settings %}
+        {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="copyright mt-12 border-t border-gray-600 pt-8">
+      <div class="copyright-wrapper text-base text-gray-500 xl:text-center">
+        <p class="">
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ shop.name | link_to: routes.root_url }}. {{ section.settings.copyright }}.
+        </p>
+        <div class="power-by">
+          Build by <a class="link-footer" href="//godslamb.app">Godslamb.app <img src="https://www.godslamb.app/assets/logos/full-red-logo.png" width="20px" height="20px" alt="Godslamb App Logo"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+  {
+    "name": "Footer",
+    "class": "section-header",
+    "settings": [
+      {
+        "type": "color_background",
+        "id": "color_background",
+        "label": "Footer Background"
+      }
+    ],
+    "blocks":[
+      {
+        "name": "Footer Menu",
+        "type": "footer-menu",
+        "limit": 3,
+        "settings": [
+          {
+            "type": "text",
+            "id": "block_title",
+            "label": "Title",
+            "default": "INFO LINKS"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Footer Links Menu"
+          }
+        ]
+      },
+      {
+        "name": "Footer Menu & S.Links",
+        "type": "footer-menu-s-link",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "block_title",
+            "label": "Title",
+            "default": "INFO LINKS"
+          },
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Footer Links Menu"
+          }
+        ]
+      },
+      {
+        "name": "Newsletter",
+        "type": "newsletter",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "block_title",
+            "label": "Title",
+            "default": "Newsletter Title"
+          },
+          {
+            "type": "text",
+            "id": "body",
+            "label": "Newsletter Body",
+            "default": "Newsletter Info"
+          },
+          {
+            "type": "text",
+            "id": "terms_conditions_title",
+            "label": "Terms & Conditions Title",
+            "default": "Acepto, términos y condiciones y políticas de privacidad"
+          },
+          {
+            "type": "url",
+            "id": "terms_conditions_page",
+            "label": "Terms & Conditions Page"
+          },
+          {
+            "type": "header",
+            "content": "Multiple Options Footer Newsletter",
+            "info": "You can have radio or checkbox options on the form"
+          },
+          {
+            "type": "select",
+            "id": "category_option_type",
+            "label": "Category Option Type",
+            "default": "radio",
+            "options": [
+              {
+                "label": "Radio",
+                "value": "radio"
+              },
+              {
+                "label": "Checkbox",
+                "value": "checkbox"
+              }
+            ]
+          },
+          {
+            "type": "textarea",
+            "id": "category_options",
+            "label": "Category Options",
+            "info": "Add'em like this \"Option1, Option 2, Option 3\""
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+  

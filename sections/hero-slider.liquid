@@ -1,0 +1,176 @@
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<section class="hero-slider">
+  <hero-slider>
+    <div class="slides-wrapper {% if section.settings.mobile_square %} mobile-view-square {% else %} mobile-not-view-square {% endif %}" style="--slide-height: {{ section.settings.slide_height }}px;">
+      {% for block in section.blocks %}
+        {% if block.settings.slide_link %}
+          {% assign slide_element = 'a' %}
+        {% else %}
+          {% assign slide_element = 'div' %}
+        {% endif %}
+        {% assign has_mobile_img = false %}
+        {% if block.settings.mobile_image %}
+          {% assign has_mobile_img = true %}            
+        {% endif %}
+        <{{ slide_element }} {% if block.settings.slide_link %} href="{{ block.settings.slide_link }}" {% endif %} class="slide" {% if has_mobile_img %} has-mobile-img {% endif %} >
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'slider-img', loading: 'lazy', widths: '1100, 1206, 1346, 1426, 1646, 1946' }}
+          {% else %}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'slider-img placeholder-svg' }}
+          {% endif %}
+          {% if block.settings.mobile_image %}
+            {{ block.settings.mobile_image | image_url: width: 900 | image_tag: class: 'slider-img mobile', loading: 'lazy', widths: '246, 493, 600, 1100' }}            
+          {% endif %}
+          {% if block.settings.title != blank and block.settings.subtitle != blank and  block.settings.button_text != blank and block.settings.button_link != blank %}          
+            <div class="slide-content {{ block.settings.position }}">
+              {% if block.settings.title != blank %}
+                <h1>{{ block.settings.title }}</h1>
+              {% endif %}
+              {% if block.settings.subtitle != blank %}
+                <p>{{ block.settings.subtitle }}</p>
+              {% endif %}
+              {% if block.settings.button_text != blank and block.settings.button_link != blank %}
+                <a href="{{ block.settings.button_link }}" class="button">{{ block.settings.button_text }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+          
+        </{{ slide_element }}>
+      {% endfor %}
+    </div>
+    <div blocks-size="{{ section.blocks.size }}" class="dots {% if section.blocks.size <= 1 %} hidden {% endif %}">
+      {% for block in section.blocks %}
+        <div class="dot{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}"></div>
+      {% endfor %}
+    </div>
+  </hero-slider>
+</section>
+
+{% schema %}
+  {
+    "name": "Hero Slider",
+    "tag": "section",
+    "disabled_on": {
+      "groups": ["header", "footer"]
+    },
+    "class": "hero-slider-section",
+    "max_blocks": 6,
+    "settings": [
+      {
+        "type": "range",
+        "id": "slide_height",
+        "label": "Slide Height",
+        "min": 100,
+        "max": 1000,
+        "step": 50,
+        "unit": "px",
+        "default": 700
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_square",
+        "label": "Mobile Slides Square View",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_top",
+        "default": 36
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "t:sections.all.padding.padding_bottom",
+        "default": 36
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Slide"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "900x900px Recommended Size"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "Mobile Image",
+            "info": "900x900px Recommended Size"
+          },
+          {
+            "type": "url",
+            "id": "slide_link",
+            "label": "Slide Link"
+          },
+          {
+            "type": "header",
+            "content": "Slide Content"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button Link"
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text"
+          },
+          {
+            "type": "select",
+            "id": "position",
+            "label": "Content Position",
+            "options": [
+              { "value": "top-left", "label": "Top Left" },
+              { "value": "top-center", "label": "Top Center" },
+              { "value": "top-right", "label": "Top Right" },
+              { "value": "bottom-left", "label": "Bottom Left" },
+              { "value": "bottom-center", "label": "Bottom Center" },
+              { "value": "bottom-right", "label": "Bottom Right" }
+            ],
+            "default": "top-left"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Slider"
+      }
+    ]
+  }
+ {% endschema %}

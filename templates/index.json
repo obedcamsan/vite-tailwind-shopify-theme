@@ -1,0 +1,303 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero-slider": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_EBgzgy": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_XmExdr": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_JyFBmU": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_xgPEfx": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_aXGAkT": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_EBgzgy",
+        "slide_XmExdr",
+        "slide_JyFBmU",
+        "slide_xgPEfx",
+        "slide_aXGAkT"
+      ],
+      "custom_css": [
+        "@media (max-width: 990px) {.hero-slider .slides-wrapper.mobile-view-square .slide {aspect-ratio: unset; }}",
+        ".hero-slider .slide img,.hero-slider .slide video {object-fit: contain;}"
+      ],
+      "settings": {
+        "slide_height": 100,
+        "mobile_square": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "featured_collection_QLiN8p": {
+      "type": "featured-collection",
+      "settings": {
+        "description_gap": 36,
+        "collection": "new-in",
+        "description_align": "items-start",
+        "section_direction": "flex-col",
+        "products_to_show": 12,
+        "columns_desktop": 6,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "2",
+        "mobile_description_gap": 36,
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "hero_slider_PiT7xP": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_NRBmf4": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_x7aN8r": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_wKda8h": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_kbEQpG": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_bPxzft": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        },
+        "slide_ELXaGp": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_NRBmf4",
+        "slide_x7aN8r",
+        "slide_wKda8h",
+        "slide_kbEQpG",
+        "slide_bPxzft",
+        "slide_ELXaGp"
+      ],
+      "custom_css": [
+        "@media (max-width: 990px) {.hero-slider .slides-wrapper.mobile-view-square .slide {aspect-ratio: unset; }}",
+        ".hero-slider .slide img,.hero-slider .slide video {object-fit: contain;}"
+      ],
+      "settings": {
+        "slide_height": 100,
+        "mobile_square": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "banners_slider_YMrEQQ": {
+      "type": "banners-slider",
+      "blocks": {
+        "slide_TdGEdN": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_CPra8w": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_y7wfWi": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_Ky4TzG": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        },
+        "slide_D37jy7": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "shopify://collections/enteritos-y-conjuntos"
+          }
+        },
+        "slide_TqJ7zB": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "shopify://collections/celebracion"
+          }
+        },
+        "slide_9jEeKj": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "shopify://collections/ajuares"
+          }
+        },
+        "slide_REcijN": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_TdGEdN",
+        "slide_CPra8w",
+        "slide_y7wfWi",
+        "slide_Ky4TzG",
+        "slide_D37jy7",
+        "slide_TqJ7zB",
+        "slide_9jEeKj",
+        "slide_REcijN"
+      ],
+      "settings": {
+        "slide_height": 700,
+        "mobile_square": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "columns_desktop": 4,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "1",
+        "mobile_description_gap": 36,
+        "swipe_on_mobile": false
+      }
+    },
+    "image_banner_NVfaa9": {
+      "type": "image-banner",
+      "settings": {
+        "desktop_content_position": "middle-center",
+        "container_background": "rgba(0,0,0,0)",
+        "general_link": "shopify://collections/bebes-ninas",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_TfbjHp": {
+      "type": "image-banner",
+      "settings": {
+        "desktop_content_position": "middle-center",
+        "container_background": "rgba(0,0,0,0)",
+        "general_link": "#",
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "flying_message_Njg7Qk": {
+      "type": "flying-message",
+      "blocks": {
+        "message_rcgjQy": {
+          "type": "message",
+          "settings": {}
+        },
+        "message_gBK74D": {
+          "type": "message",
+          "settings": {}
+        },
+        "message_e4CC4H": {
+          "type": "message",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "message_rcgjQy",
+        "message_gBK74D",
+        "message_e4CC4H"
+      ],
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero-slider",
+    "featured_collection_QLiN8p",
+    "hero_slider_PiT7xP",
+    "banners_slider_YMrEQQ",
+    "image_banner_NVfaa9",
+    "image_banner_TfbjHp",
+    "flying_message_Njg7Qk"
+  ]
+}

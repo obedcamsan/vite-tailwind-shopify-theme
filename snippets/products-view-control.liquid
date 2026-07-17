@@ -1,0 +1,12 @@
+
+<products-view-control class="products-view-control" >
+ <button id="filters-btn" class="toggle-filters" popup-button popovertarget="theme-filters" >
+   {% render 'icons', icon: 'icon-filter', width: 22 %}
+ </button>
+ <a href="?display=list" class="products-display {% if display_view == '' %}activate{% endif %}" title="List view">
+   <span class="icon-fallback-text"></span>
+ </a>
+ <a href="?display=grid" class="products-display {% if display_view == 'grid-view' %}activate{% endif %}" title="Grid view">
+   <span class="icon-fallback-text"></span>
+ </a>
+</products-view-control>

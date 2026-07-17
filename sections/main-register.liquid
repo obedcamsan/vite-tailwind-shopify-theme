@@ -1,0 +1,9 @@
+{{ 'login.min.css' | asset_url | stylesheet_tag}}
+
+<div class="login-section container mx-auto flex justify-center mb-16">
+  <div class="flex flex-row justify-center p-4 w-full gap-4">
+    <div class="flex flex-col border border-gray-500 p-4 max-w-lg w-full">
+      {% render 'register-form' %}
+    </div>
+  </div>
+</div>

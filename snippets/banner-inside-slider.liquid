@@ -1,0 +1,11 @@
+
+<picture>
+ {% if block.settings.mobile_image %}
+   <source media="(max-width: 990px)" srcset="{{ block.settings.mobile_image | image_url: width: 990 }}">
+ {% endif %}
+ {% if block.settings.image %}
+   {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'banner-image', alt: block.settings.image.alt }}
+ {% else %}
+   {{ 'hero-apparel-2' | placeholder_svg_tag: 'banner-image placeholder-svg' }}
+ {% endif %}
+</picture>

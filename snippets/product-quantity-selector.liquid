@@ -1,0 +1,41 @@
+
+<div class="mt-8 flex flex-row">
+ <span class="mr-2 flex items-center">Cant.</span>
+ <quantity-selector class="relative flex items-center max-w-[8rem]">
+   <button
+     type="button"
+     item-id="{{ product.id }}"
+     decrement-button
+     id="decrement-button-{{ product.id }}"
+     data-input-counter-decrement="quantity-input"
+     class="border text-black border-gray-300 rounded-s-md h-9 w-9 flex justify-center items-center"
+   >
+     {% render 'icons', icon: 'icon-less', width: 10 %}
+   </button>
+   <input
+     type="number"
+     item-id="{{ product.id }}"
+     value="1"
+     data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+     min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+     data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+     max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+     id="quantity-input-{{ product.id }}"
+     quantity-input
+     data-input-counter
+     aria-describedby="helper-text-explanation"
+     class="quantity-input border border-gray-300 bg-white h-9 w-9 text-center text-gray-900 text-sm"
+     disabled
+   />
+   <button
+     type="button"
+     item-id="{{ product.id }}"
+     increment-button
+     id="increment-button-{{ product.id }}"
+     data-input-counter-increment="quantity-input"
+     class="border text-black border-gray-300 rounded-e-md h-9 w-9 flex justify-center items-center"
+   >
+     {% render 'icons', icon: 'icon-plus', width: 10 %}
+   </button>
+ </quantity-selector>
+</div>

@@ -1,0 +1,187 @@
+.main-collection {
+  margin: 0 auto;
+  max-width: 1360px;
+  width: 100%;
+}
+
+.main-collection.featured-collection .collection-title {
+ width: 100%;
+}
+
+.main-collection.featured-collection .collection-header .collection-control {
+ display: flex;
+ flex-direction: column;
+ margin: 0 auto;
+ width: 100%;
+ align-items: center;
+}
+
+.main-collection.featured-collection .collection-header .collection-control .products-view-control {
+ display: flex;
+ gap: 1rem;
+}
+
+.main-collection.featured-collection .collection-header .collection-control .products-view-control.float-sticky {
+  position: fixed;
+  top: 10rem;
+  z-index: 100;
+  background: #FFF;
+  padding: 0.5rem 2rem;
+}
+
+.main-collection .collection-header .products-view-control
+  a.products-display {
+  display: inline;
+  vertical-align: middle;
+  width: 20px;
+  height: 30px;
+  margin-left: 10px;
+  line-height: 30px;
+  background: none;
+}
+
+.main-collection .collection-header .products-view-control
+  a.products-display {
+  opacity: 0.3;
+}
+
+.main-collection .collection-header .products-view-control
+  a.products-display:before {
+  content: "";
+  display: inline-block;
+  font-size: 16px;
+  text-rendering: auto;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #ccc;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+
+.main-collection .collection-header .products-view-control
+  a.products-display:hover,
+.featured-collection
+  .collection-header
+  .products-view-control
+  a.products-display.activate {
+  opacity: 1;
+}
+
+.main-collection .collection-header .products-view-control a.products-display[title="Grid view"]:before {
+  background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='iso-8859-1'%3F%3E%3C!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0) --%3E%3C!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3E%3Csvg version='1.1' id='Capa_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' width='965.199px' height='965.199px' viewBox='0 0 965.199 965.199' style='enable-background:new 0 0 965.199 965.199;' xml:space='preserve'%3E%3Cg%3E%3Cpath d='M263.85,30c0-16.6-13.4-30-30-30h-202c-16.6,0-30,13.4-30,30v202.1c0,16.6,13.4,30,30,30h202.1c16.6,0,30-13.4,30-30V30 H263.85z'/%3E%3Cpath d='M613.55,30c0-16.6-13.4-30-30-30h-202c-16.6,0-30,13.4-30,30v202.1c0,16.6,13.4,30,30,30h202c16.6,0,30-13.4,30-30V30z'/%3E%3Cpath d='M963.25,30c0-16.6-13.4-30-30-30h-202c-16.601,0-30,13.4-30,30v202.1c0,16.6,13.399,30,30,30h202.1c16.601,0,30-13.4,30-30 V30H963.25z'/%3E%3Cpath d='M263.85,381.6c0-16.6-13.4-30-30-30h-202c-16.6,0-30,13.4-30,30v202c0,16.6,13.4,30,30,30h202.1c16.6,0,30-13.4,30-30v-202 H263.85z'/%3E%3Cpath d='M613.55,381.6c0-16.6-13.4-30-30-30h-202c-16.6,0-30,13.4-30,30v202c0,16.6,13.4,30,30,30h202c16.6,0,30-13.4,30-30V381.6z '/%3E%3Cpath d='M963.25,381.6c0-16.6-13.4-30-30-30h-202c-16.601,0-30,13.4-30,30v202c0,16.6,13.399,30,30,30h202.1 c16.601,0,30-13.4,30-30v-202H963.25z'/%3E%3Cpath d='M233.85,703.1h-202c-16.6,0-30,13.4-30,30v202.1c0,16.602,13.4,30,30,30h202.1c16.6,0,30-13.398,30-30V733.1 C263.85,716.6,250.45,703.1,233.85,703.1z'/%3E%3Cpath d='M583.55,703.1h-202c-16.6,0-30,13.4-30,30v202.1c0,16.602,13.4,30,30,30h202c16.6,0,30-13.398,30-30V733.1 C613.55,716.6,600.149,703.1,583.55,703.1z'/%3E%3Cpath d='M933.25,703.1h-202c-16.601,0-30,13.4-30,30v202.1c0,16.602,13.399,30,30,30h202.1c16.601,0,30-13.398,30-30V733.1 C963.25,716.6,949.85,703.1,933.25,703.1z'/%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3Cg%3E%3C/g%3E%3C/svg%3E%0A");
+}
+
+.main-collection .collection-header .products-view-control a.products-display[title="List view"]:before {
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg height='512pt' viewBox='0 -52 512 512' width='512pt' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m0 0h113.292969v113.292969h-113.292969zm0 0'/%3E%3Cpath d='m149.296875 0h362.703125v113.292969h-362.703125zm0 0'/%3E%3Cpath d='m0 147.007812h113.292969v113.292969h-113.292969zm0 0'/%3E%3Cpath d='m149.296875 147.007812h362.703125v113.292969h-362.703125zm0 0'/%3E%3Cpath d='m0 294.011719h113.292969v113.296875h-113.292969zm0 0'/%3E%3Cpath d='m149.296875 294.011719h362.703125v113.296875h-362.703125zm0 0'/%3E%3C/svg%3E");
+}
+
+.collection-pagination {
+  text-align: right;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+.collection-pagination > ul {
+  margin: 0;
+  text-align: center;
+  padding-left: 0;
+}
+.collection-pagination > ul > li {
+  display: inline-block;
+  list-style: none;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  vertical-align: middle;
+  -webkit-border-radius: 100%;
+  -moz-border-radius: 100%;
+  border-radius: 100%;
+}
+.collection-pagination > ul > li:first-child,
+.collection-pagination > ul > li:last-child {
+  border: 1px solid #3d4246;
+  font-size: 20px;
+}
+.collection-pagination > ul > li:first-child.collection-pagination-disabled,
+.collection-pagination > ul > li:last-child.collection-pagination-disabled {
+  opacity: 0.5;
+}
+.collection-pagination
+  > ul
+  > li:first-child:not(.collection-pagination-disabled):hover,
+.collection-pagination
+  > ul
+  > li:last-child:not(.collection-pagination-disabled):hover {
+  background: #3d4246;
+}
+.collection-pagination
+  > ul
+  > li:first-child:not(.collection-pagination-disabled):hover
+  a,
+.collection-pagination
+  > ul
+  > li:last-child:not(.collection-pagination-disabled):hover
+  a {
+  color: #fff;
+}
+.collection-pagination > ul > li:first-child {
+  margin-right: 5px;
+}
+.collection-pagination > ul > li:last-child {
+  margin-left: 5px;
+}
+.collection-pagination > ul > li a,
+.collection-pagination > ul > li span {
+  color: #000;
+  padding: 0;
+  margin: 0 6px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.collection-pagination > ul > li span.collection-pagination-active {
+  text-shadow: 0 0 1px #000;
+}
+.collection-pagination > ul > li a:hover {
+  text-shadow: 0 0 1px #000;
+}
+
+.featured-collection .collection-wrap .products-grid.grid-view {
+ grid-template-columns: repeat(6, 16.66%);
+}
+
+.featured-collection .collection-wrap .products-grid.grid-view .product-card__info {
+ display: none;
+}
+
+.featured-collection .collection-wrap .products-grid.grid-view button.add-to-cart-btn {
+  margin: 0;
+  left: inherit;
+  right: 15px;
+  bottom: 15px;
+  background: transparent;
+  z-index: 11;
+ }
+ .featured-collection .collection-wrap .products-grid.grid-view button.add-to-cart-btn:hover {
+  background: hsla(0, 0%, 100%, .8);
+ }
+
+@media (max-width: 990px) {
+ .featured-collection .collection-wrap .products-grid.grid-view .product-card__info {
+  display: none;
+ }
+ .page-products.grid-active .products-grid .product-items {
+     grid-template-columns: repeat(4, 25%);
+ }
+}
+
+@media (max-width: 639px) {
+ .page-products.grid-active .products-grid .product-items {
+  grid-template-columns: repeat(3, 33.33%);
+ }
+}

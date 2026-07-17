@@ -1,0 +1,194 @@
+{{ 'contact-form.min.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="container mx-auto my-16 min-h-96 text-base flex flex-col">
+  <h1 class="text-xl mb-4">{{ section.settings.title }}</h1>
+  <div form-box class="border border-[#eae1dd] w-full p-4 flex flex-col">
+    <div class="w-full px-2 my-2">
+      {{ section.settings.sub_title }}
+    </div>
+    <div class="w-full flex-row flex justify-between border-[#eae1dd] border-b pb-4">
+      {% for block in section.blocks %}
+        <div class="section-block flex flex-col p-2" {{block.shopify_attributes}} >
+          <strong>{{ block.settings.title }}</strong>
+          <p>{{ block.settings.body }}</p>
+        </div>        
+      {% endfor %}
+    </div>
+    <div class="flex flex-col gap-2">
+      <h3 class="text-xl mt-4 mb">{{ section.settings.second_sub_title }}</h3>
+      {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+        <div class="flex w-full flex-wrap">
+          <div class="contact-input flex w-1/2 pr-4 mb-4 flex-col">
+            <label required>Nombre</label>
+            <input 
+              type="text" 
+              name="contact[name]" 
+              id="name" 
+              required 
+              class="border text-gray-600 px-3 w-full h-10 border-[#eae1dd]"
+            />
+          </div>
+          <div class="contact-input flex w-1/2 pl-4 mb-4 flex-col">
+            <label required>Email</label>
+            <input 
+              type="email"
+              name="contact[email]" 
+              id="email" 
+              required 
+              class="border text-gray-600 px-3 w-full h-10 border-[#eae1dd]"
+            />
+          </div>
+          <div class="contact-input flex w-1/2 pr-4 mb-4 flex-col">
+            <label>Número de teléfono</label>
+            <input 
+              type="number" 
+              name="contact[phone-number]" 
+              id="phone-number" 
+              class="border text-gray-600 px-3 w-full h-10 border-[#eae1dd]"
+            />
+          </div>
+          <div class="contact-input flex w-1/2 pl-4 mb-4 flex-col">
+            <label required>¿Cómo podemos ayudarte?</label>
+            <textarea name="contact[message]" class="border text-gray-600 min-h-20 px-2 w-full border-[#eae1dd]" ></textarea>
+          </div>
+
+        </div>
+        <div class="flex w-full py-4">
+          {%- if form.posted_successfully? -%}
+            <strong>{{ section.settings.message_response }}</strong>
+          {%- elsif form.errors -%}
+            <div class="form__message">
+              <strong class="w-full flex gap-4" role="alert" >
+                {% render 'icons', icon: 'icon-error', width: 20 %}
+                {{ 'templates.contact.form.error_heading' | t }}
+              </strong>
+            </div>
+            <ul class="flex flex-col" role="list">
+              <li>
+                <a href="#ContactForm-email" class="link">
+                  {{ form.errors.translated_fields.email | capitalize }}
+                  {{ form.errors.messages.email }}
+                </a>
+              </li>
+            </ul>
+          {%- endif -%}
+        </div>
+        <div class="flex flex-row-reverse">
+          <button type="submit" form-id="ContactForm" class="flex justify-center items-center hover:bg-[#e1d3cd] bg-[#f4efed] text-[#4e4e4e] uppercase py-4 w-52">
+            Enviar
+          </button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "tag": "section",
+  "class": "contact-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Contact Title",
+      "default": "Contáctenos"
+    },
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "Contact SubTitle",
+      "default": "Realizá una consulta"
+    },
+    {
+      "type": "text",
+      "id": "second_sub_title",
+      "label": "Contact Second Sub Title",
+      "default": "Completá todos los datos y nos pondremos en contacto con vos"
+    },
+    {
+      "type": "textarea",
+      "id": "message_response",
+      "label": "Message Response",
+      "default": "✅ Gracias por contactarnos con sus comentarios y preguntas. Pronto le responderemos."
+    }
+  ],
+  "blocks":[
+    {
+      "type": "quick-info",
+      "name": "Quick Info",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form",
+      "blocks": [
+        {
+          "type": "quick-info",
+          "settings": {
+            "title": "Escribinos:",
+            "body": "<p>Podes escribirnos un email a e-shop@email.com</p>"
+          }
+        },
+        {
+          "type": "quick-info",
+          "settings": {
+            "title": "Atención al cliente:",
+            "body": "<p>Teléfono (011) 5258-8483 de Lunes a Sábados de 10 a 18 hs</p>"
+          }
+        },
+        {
+          "type": "quick-info",
+          "settings": {
+            "title": "Venta mayorista:",
+            "body": "<p>Mayoreo - mayoreo@email.com</p>"
+          }
+        },
+        {
+          "type": "quick-info",
+          "settings": {
+            "title": "Franquicias",
+            "body": "<p>franquicias - franquicias@email.com</p>"
+          }
+        }
+      ],
+      "settings": {
+        "title": "Contáctenos",
+        "sub_title": "Realizá una consulta",
+        "second_sub_title": "Completá todos los datos y nos pondremos en contacto con vos"
+      }
+    }
+  ]
+}
+{% endschema %}

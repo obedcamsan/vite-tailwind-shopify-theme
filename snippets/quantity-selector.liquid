@@ -1,0 +1,9 @@
+<div class="relative flex items-center max-w-[8rem]">
+   <button type="button" id="decrement-button-{{ product_id }}" data-input-counter-decrement="quantity-input" class="bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-s-sm h-9 w-9 flex justify-center items-center focus:ring-gray-100 focus:ring-2 focus:outline-none">
+     {% render 'icons', icon: 'icon-less', width: 18 %}
+   </button>
+   <input type="text" id="quantity-input-{{ product_id }}" data-input-counter aria-describedby="helper-text-explanation" class="bg-gray-50 border-x-0 border-gray-300 h-9 w-9 text-center text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 block py-2.5" placeholder="999" required />
+   <button type="button" id="increment-button-{{ product_id }}" data-input-counter-increment="quantity-input" class="bg-gray-100  hover:bg-gray-200 border border-gray-300 rounded-e-sm h-9 w-9 flex justify-center items-center focus:ring-gray-100 focus:ring-2 focus:outline-none">
+     {% render 'icons', icon: 'icon-plus', width: 18 %}
+   </button>
+</div>

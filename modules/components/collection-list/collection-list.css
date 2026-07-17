@@ -1,0 +1,98 @@
+.collections-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(var(--products-per-row), 1fr);
+  width: 100%;
+}
+
+.collections-grid .collection-item {
+  display: flex;
+  padding: 5px;
+}
+
+.collections-grid .collection-item .collection-img-grid {
+
+}
+
+.collections-grid .collection-item .collection-img-grid .collection-img {
+  position: relative;
+  min-width: 100%;
+}
+
+
+.collection-pagination {
+  text-align: right;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+.collection-pagination > ul {
+  margin: 0;
+  text-align: center;
+  padding-left: 0;
+}
+.collection-pagination > ul > li {
+  display: inline-block;
+  list-style: none;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  vertical-align: middle;
+  -webkit-border-radius: 100%;
+  -moz-border-radius: 100%;
+  border-radius: 100%;
+}
+.collection-pagination > ul > li:first-child,
+.collection-pagination > ul > li:last-child {
+  border: 1px solid #3d4246;
+  font-size: 20px;
+}
+.collection-pagination > ul > li:first-child.collection-pagination-disabled,
+.collection-pagination > ul > li:last-child.collection-pagination-disabled {
+  opacity: 0.5;
+}
+.collection-pagination
+  > ul
+  > li:first-child:not(.collection-pagination-disabled):hover,
+.collection-pagination
+  > ul
+  > li:last-child:not(.collection-pagination-disabled):hover {
+  background: #3d4246;
+}
+.collection-pagination
+  > ul
+  > li:first-child:not(.collection-pagination-disabled):hover
+  a,
+.collection-pagination
+  > ul
+  > li:last-child:not(.collection-pagination-disabled):hover
+  a {
+  color: #fff;
+}
+.collection-pagination > ul > li:first-child {
+  margin-right: 5px;
+}
+.collection-pagination > ul > li:last-child {
+  margin-left: 5px;
+}
+.collection-pagination > ul > li a,
+.collection-pagination > ul > li span {
+  color: #000;
+  padding: 0;
+  margin: 0 6px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.collection-pagination > ul > li span.collection-pagination-active {
+  text-shadow: 0 0 1px #000;
+}
+.collection-pagination > ul > li a:hover {
+  text-shadow: 0 0 1px #000;
+}
+
+
+@media (max-width: 990px) {
+  .collections-grid {
+   grid-template-columns: repeat(var(--products-per-row-mobile), 1fr);
+  } 
+ }
+ 

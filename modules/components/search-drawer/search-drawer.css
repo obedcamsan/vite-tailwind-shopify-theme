@@ -1,0 +1,39 @@
+search-drawer {
+  display: none;
+  visibility: hidden;
+}
+
+search-drawer[open] {
+  visibility: visible;
+}
+
+search-drawer span.icon {
+  cursor: pointer;
+}
+
+search-drawer .search-results {
+  overflow-y: scroll;
+  max-height: 300px;
+}
+
+search-drawer .search-results .product-image .product-img {
+  max-width: 50px;
+}
+
+search-drawer .search-results .product-image {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+search-drawer .search-results .product-info {
+  padding: 0.5rem;
+}
+
+search-drawer .search-results .product-info strong {
+  font-size: 1rem;
+}
+
+search-drawer .search-results .product-info span.price {
+  font-size: 1rem;
+}

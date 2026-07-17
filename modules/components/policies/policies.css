@@ -1,0 +1,31 @@
+.shopify-policy__container {
+  min-height: 600px;
+  margin: 2rem auto;
+}
+
+.shopify-policy__title h1 {
+  font-size: xx-large;
+  margin: 1rem 0;
+}
+
+.shopify-policy__body * {
+  margin: 0.5rem 0;
+}
+
+.shopify-policy__body p {
+  font-size: medium;
+}
+.shopify-policy__body strong {
+  font-size: large;
+}
+.shopify-policy__body ul {
+  list-style: initial;
+  margin-left: 2rem;
+  font-size: medium;
+}
+.shopify-policy__body ul {
+  list-style: initial;
+  margin-left: 2rem;
+  font-size: medium;
+  margin-bottom: 1.5rem;
+}

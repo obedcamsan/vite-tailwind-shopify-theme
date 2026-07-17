@@ -1,0 +1,94 @@
+navigation-drawer {
+  display: flex;
+  width: 100%;
+  position: fixed;
+  height: 100%;
+  flex-direction: column;
+  top: 0;
+  transition: all 0.1s ease-in-out;
+  visibility: hidden;
+  font-size: 1rem;
+  overflow: hidden;
+  text-transform: capitalize;
+}
+
+navigation-drawer.open {
+  visibility: visible;
+  background: rgb(54 54 54 / 50%);
+}
+
+navigation-drawer img.feature-img {
+  padding: 1rem;
+}
+
+navigation-drawer .navigation-drawer {
+  max-width: 340px;
+  height: 100%;
+  background: #fff;
+  left: -100%;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+}
+
+navigation-drawer .navigation-drawer.open {
+  left: 0;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu {
+  background: #fff;
+  padding: 1rem;
+  height: calc(100% - 51px);
+  overflow-y: scroll;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu ul li {
+  padding: 0.25rem 0;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu > ul > li {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu > ul > li .submenu-toggle,
+navigation-drawer .navigation-drawer .drawer-menu a {
+ padding: .5rem 0;
+ height: 35px;
+ display: flex;
+ align-items: center;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu .submenu {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu .submenu .submenu {
+  border-left: 1px solid #e0e0e0;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu .submenu-toggle {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 2rem;
+}
+
+navigation-drawer .navigation-drawer .drawer-menu .submenu-toggle svg {
+  z-link: -1;
+}
+
+navigation-drawer
+  .navigation-drawer
+  .drawer-menu
+  .submenu-toggle[aria-expanded="false"]
+  svg {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,44 @@
+<ul class='social-links' role='list'>
+  {%- if settings.social_facebook_link != blank -%}
+    <li class='item'>
+      <a id='social_facebook_link' href='{{ settings.social_facebook_link }}'>
+        {% render 'icons', icon: 'icon-facebook' %}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_instagram_link != blank -%}
+    <li class='item'>
+      <a id='social_instagram_link' href='{{ settings.social_instagram_link }}'>
+        {% render 'icons', icon: 'icon-instagram' %}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_x_link != blank -%}
+    <li class='item'>
+      <a id='social_x_link' href='{{ settings.social_x_link }}'>
+        {% render 'icons', icon: 'icon-twitter' %}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_linkedin_link != blank -%}
+    <li class='item'>
+      <a id='social_linkedin_link' href='{{ settings.social_linkedin_link }}'>
+        {% render 'icons', icon: 'icon-linkedin' %}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_pinterest_link != blank -%}
+    <li class='item'>
+      <a id='social_pinterest_link' href='{{ settings.social_pinterest_link }}'>
+        {% render 'icons', icon: 'icon-pinterest' %}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_youtube_link != blank -%}
+    <li class='item'>
+      <a id='social_youtube_link' href='{{ settings.social_youtube_link }}'>
+        {% render 'icons', icon: 'icon-youtube' %}
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

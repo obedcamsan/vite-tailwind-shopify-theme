@@ -1,0 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "banners_slider_fAWR9W": {
+      "type": "banners-slider",
+      "blocks": {
+        "slide_Rjjd9q": {
+          "type": "slide",
+          "settings": {
+            "slide_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_Rjjd9q"
+      ],
+      "settings": {
+        "slide_height": 1000,
+        "mobile_square": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "columns_desktop": 1,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "columns_mobile": "1",
+        "mobile_description_gap": 0,
+        "swipe_on_mobile": false
+      }
+    },
+    "hero_slider_Nbkdp8": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_WyAdgG": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_WyAdgG"
+      ],
+      "settings": {
+        "slide_height": 700,
+        "mobile_square": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "hero_slider_VCR3MD": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_TJ4Ehr": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "top-left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_TJ4Ehr"
+      ],
+      "settings": {
+        "slide_height": 700,
+        "mobile_square": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "hero_slider_f4jH36": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_BA9MNL": {
+          "type": "slide",
+          "settings": {
+            "slide_link": "",
+            "button_link": "",
+            "position": "bottom-center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_BA9MNL"
+      ],
+      "settings": {
+        "slide_height": 700,
+        "mobile_square": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "banners_slider_fAWR9W",
+    "hero_slider_Nbkdp8",
+    "hero_slider_VCR3MD",
+    "hero_slider_f4jH36"
+  ]
+}

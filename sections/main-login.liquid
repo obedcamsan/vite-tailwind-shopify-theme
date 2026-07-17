@@ -1,0 +1,69 @@
+{{ 'login.min.css' | asset_url | stylesheet_tag}}
+
+{% assign contentForQuerystring = content_for_header %}
+{% assign pageUrl = contentForQuerystring | split:'"pageurl":"' | last | split:'"' | first | split:'.myshopify.com' | last | replace:'\/','/' |  replace:'%20',' ' |  replace:'\u0026','&' %}
+
+<div class="login-section container mx-auto flex justify-center mb-16">
+  <div class="flex flex-row p-4 w-full gap-4">
+    <div class="flex flex-col border border-gray-500 p-4 w-1/2">
+      {% render 'login-form' %}
+    </div>
+    <div class="flex flex-col border border-gray-500 p-4 w-1/2">
+      <div class="container mx-auto flex justify-center ">
+        <div class="w-full p-10">
+          <div class="flex flex-col">
+            <h2 class="mt-6 text-2xl font-medium text-gray-900" >{{  section.settings.side_title}}</h2>        
+            <div class="text-lg">{{ section.settings.side_sub_title }}</div>
+            <div class="text-lg side-description">{{ section.settings.side_description }}</div>
+            <div class="flex w-full justify-end mt-8">
+              <a href="/account/register" class="newsletter-submit bg-cyan-700 border border-transparent rounded-md py-3 px-8 flex items-center justify-center text-base font-medium text-white hover:bg-cyan-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-cyan-400">{{ 'customer.register.title' | t }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script defer="defer">
+  const toggleLoginSignIn = () => {
+    if (document.querySelector('#forgot-password-form').classList.contains('hidden')) {
+      document.querySelector('#login-form').classList.add('hidden');
+      document.querySelector('#forgot-password-form').classList.remove('hidden');
+    } else {
+      document.querySelector('#forgot-password-form').classList.add('hidden');
+      document.querySelector('#login-form').classList.remove('hidden');
+    }
+  };
+</script>
+
+{% schema %}
+  {
+    "name": "Main Login Form",
+    "settings": [
+      {
+        "type": "text",
+        "id": "side_title",
+        "label": "Side Title",
+        "default": "Crear cuenta"
+      },
+      {
+        "type": "text",
+        "id": "side_sub_title",
+        "label": "Side Sub Title",
+        "default": "Crea una y aprovecha los beneficios"
+      },
+      {
+        "type": "richtext",
+        "id": "side_description",
+        "label": "Side Sub Description"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Main Login Form"
+      }
+    ]
+  }
+{% endschema %}

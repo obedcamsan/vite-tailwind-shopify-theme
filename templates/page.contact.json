@@ -1,0 +1,46 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact_form_wcQihx": {
+      "type": "contact-form",
+      "blocks": {
+        "quick_info_ei4A4B": {
+          "type": "quick-info",
+          "settings": {}
+        },
+        "quick_info_XNXegU": {
+          "type": "quick-info",
+          "settings": {}
+        },
+        "quick_info_Q9Wz8j": {
+          "type": "quick-info",
+          "disabled": true,
+          "settings": {}
+        },
+        "quick_info_R63LHc": {
+          "type": "quick-info",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "quick_info_ei4A4B",
+        "quick_info_XNXegU",
+        "quick_info_Q9Wz8j",
+        "quick_info_R63LHc"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "contact_form_wcQihx"
+  ]
+}

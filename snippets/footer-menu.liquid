@@ -1,0 +1,36 @@
+<accordion-element class="space-y-4 p-4 sm:p-2">
+  <details class="group block">
+    <summary>
+      <div class="title uppercase">{{ block_title }}</div>
+      <desktop-content class="mt-2">
+        <ul role="list" class="mt-4 space-y-4" size="{{ links.links.size }}" >
+        {%- for link in links.links -%}
+          {%- if link.title != blank and link.url != blank -%}
+            <li>
+              <a href="{{ link.url }}" class="{% if link.current %} font-bold {% endif %}" >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}      
+        </ul>
+      </desktop-content>
+      <div class="angle">
+        {% render 'icons', icon: 'icon-angle', width: 10 %}
+      </div>
+    </summary>
+    <content class="mt-2">
+      <ul role="list" class="mt-4 space-y-4" size="{{ links.links.size }}" >
+      {%- for link in links.links -%}
+        {%- if link.title != blank and link.url != blank -%}
+          <li>
+            <a href="{{ link.url }}" class="{% if link.current %} font-bold {% endif %}" >
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}      
+      </ul>
+    </content>
+  </details>
+</accordion-element>

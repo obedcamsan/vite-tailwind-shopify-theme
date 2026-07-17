@@ -1,0 +1,6 @@
+const mainCustomer = () => {
+
+ 
+}
+
+mainCustomer();

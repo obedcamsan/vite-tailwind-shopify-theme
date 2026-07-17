@@ -1,0 +1,35 @@
+{
+  "name": "vite-tailwind-shopify-theme",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc && vite build && npm run css",
+    "dev": "shopify theme dev",
+    "vite-config": "vite --config",
+    "css": "css-minify --dir ./assets/ --output /assets/ && node ./scripts/clean-css.js",
+    "clean-css": "node ./scripts/clean-css.js",
+    "push": "node push-script.js",
+    "get-theme-kit": "theme get",
+    "deploy-theme-kit": "theme deploy",
+    "get-theme-kit-e": "theme get -e ",
+    "deploy-theme-kit-e": "theme deploy -e "
+  },
+  "devDependencies": {
+    "@types/shelljs": "^0.8.11",
+    "autoprefixer": "^10.4.13",
+    "fast-glob": "^3.2.12",
+    "postcss": "^8.4.18",
+    "shelljs": "^0.8.5",
+    "tailwindcss": "^3.3.2",
+    "terser": "^5.37.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^4.8.4",
+    "vite": "^6.2.2"
+  },
+  "dependencies": {
+    "@shopify/theme-currency": "^4.1.1",
+    "@tailwindcss/line-clamp": "^0.4.2",
+    "css-minify": "^2.0.2",
+    "flowbite": "^1.6.6"
+  }
+}

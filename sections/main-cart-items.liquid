@@ -1,0 +1,193 @@
+{{ 'cart-items.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart-items.min.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="cart-header my-4 mb-10">
+  <h2>{{  'sections.cart.title' | t }}</h2>
+</div>
+<form action="{{ routes.cart_url }}" method="POST" >
+<cart-container id="cart-container" class="cart-container text-base">
+  <div class="cart-empty flex w-full flex-col min-h-96 mb-9 {% unless cart == empty %} hidden {% endunless %}">
+    <p class="mb-2">{{ 'sections.cart.empty' | t }}</p>
+    <p>
+      <a href="/collections/all" class="extra-link underline">Seguir comprando</a>
+    </p>
+  </div>
+  <div class="cart-items {% if cart == empty %} hidden {% endif %}">    
+    <div id="cart-line-items" class="line-items no-scrollbar">
+      <div class="table w-full border-collapse">
+        <div class="thead">
+          <div class="text-left text-sm uppercase tracking-wide">
+            <div class="p-4">Producto</div>
+            <div price class="p-4">Precio</div>
+            <div quantity class="p-4">Cant</div>
+            <div subtotal class="p-4">Subtotal</div>
+            <div class="p-4"></div>
+          </div>
+        </div>
+        <div class="tbody">
+          {%- for item in cart.items -%}
+            <cart-item class="" data-index="{{ item.index | plus: 1 }}" >
+              <div class="p-4">
+                <div class="flex items-center space-x-4">                
+                  <a href="{{ item.url }}" item-image class="size-16 shrink-0 overflow-hidden rounded-md border border-gray-200">
+                    {{ item.image  | image_url: width: 900 | image_tag: class: 'line-item-img size-full object-cover', loading: 'lazy', widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946' }}
+                  </a>
+                  <div class="flex flex-col">
+                    <a href="{{ item.url }}" class="text-gray-800 hover:underline">{{ item.product.title }}</a>
+                    <div>
+                      {%- unless item.product.has_only_default_variant %}
+                        <ul>
+                          {% for option in item.options_with_values -%}
+                          <li>{{ option.name }}: {{ option.value }}</li>
+                          {%- endfor %}
+                        </ul>
+                      {% endunless %}
+                    </div>
+                    <small item-error class="w-full bg-red-900 text-white mt-2"></small>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4 text-gray-600" item-price>
+                <div class="price">
+                  {%- if item.original_price != item.final_price -%}
+                    <div class="flex">
+                      <s class="cart-item__old-price product-option">
+                        {{- item.original_price | money -}}
+                      </s>
+                      <strong class="cart-item__final-price product-option">
+                        {{ item.final_price | money }}
+                      </strong>
+                    </div>
+                  {%- else -%}
+                    <div class="product-option">
+                      {{ item.original_price | money }}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+              <div class="p-4" item-quantity-control>
+                <div class="flex items-center space-x-2">
+                  <div class="">
+                    <div class="relative flex items-center max-w-[8rem]">
+                      <button type="button" item-id="{{ item.id }}" decrement-button id="decrement-button-{{ item.id }}" data-input-counter-decrement="quantity-input" class="border text-black border-gray-300 rounded-s-md h-9 w-9 flex justify-center items-center">
+                        {% render 'icons', icon: 'icon-less', width: 10 %}
+                      </button>
+                      <input type="number" data-index="{{ item.index | plus: 1 }}" value="{{ item.quantity }}" item-id="{{ item.id }}" id="quantity-input-{{ item.id }}" quantity-input data-input-counter aria-describedby="helper-text-explanation" class="quantity-input bg-white border-gray-300 h-9 w-9 text-center text-gray-900 text-sm" disabled />
+                      <button type="button" item-id="{{ item.id }}" increment-button id="increment-button-{{ item.id }}" data-input-counter-increment="quantity-input" class="border text-black border-gray-300 rounded-e-md h-9 w-9 flex justify-center items-center">
+                        {% render 'icons', icon: 'icon-plus', width: 10 %}
+                      </button>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4 text-gray-600" item-total-price>
+                <b>{{ item.final_line_price | money }}</b>
+              </div>
+              <div class="p-4">
+                <remove-item item="{{ item.id }}" class="flex justify-center items-center px-4 -mt-4 cursor-pointer">
+                  {% render 'icons', icon:'icon-close', width: 16 %}
+                </remove-item>
+              </div>
+            </cart-item>
+          {% endfor %}
+          <!-- Additional rows can be added here -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-summary {% if cart == empty %} hidden {% endif %}">
+    <div class="discount-form-container">
+      <div class="discount-form">
+        <accordion-element>
+          <details open>
+            <summary>
+              <div class="title">¿Tenés cupón de descuento?</div>
+              {% render 'icons', icon: 'icon-angle', width: 10 %}
+            </summary>
+            <content>
+              <div class="discount-input">
+                <input placeholder="Código" name="discount" type="text" form="cart" >
+                <div class="actions">
+                  <button class="apply-discount">Aplicar</button>
+                </div>
+              </div>
+            </content>
+          </details>
+        </accordion-element>
+      </div>
+    </div>
+    <div class="subtotal-container">
+      <span>Subtotal</span>
+      <span>{{ cart.items_subtotal_price | money }}</span>
+    </div>
+    {% if cart.total_discount > 0%}      
+      <div class="discount-container">
+        <span>Descuentos</span>
+        <span>{{ cart.total_discount | money }}</span>
+      </div>
+    {% endif %}
+    <div class="total-container text-2xl">
+      <span>{{'sections.cart.headings.total' | t}}</span>
+      <span>{{ cart.total_price | money }}</span>
+    </div>
+    <div class="submit_warp">
+      <button type="submit" class="button" name="checkout">{{ 'sections.cart.checkout' | t }}</button>
+    </div>
+    <div class="free-shipping-container">
+    </div>
+  </div>
+</cart-container>
+</form>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-items.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+{{ 'flying-message.min.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'flying-message.min.js' | asset_url }}" defer="defer"></script>
+
+<flying-message>
+ <div class="flying-message-inside">
+  <div class="flying-message-heder">
+   <div class="title">{{ section.settings.title }}</div>
+   {% if section.settings.image %}
+     {{ section.settings.image | image_url: width: 500 |  image_tag: class: 'flying-message-image', alt: section.settings.image.alt  }}
+   {% endif %}
+  </div>
+  <div class="flying-message-content">
+   {% for block in section.blocks %}
+    <div class="message">
+     {{ block.settings.image | image_url: width: 500 |  image_tag: class: 'message-image', alt: section.settings.image.alt  }}
+     <span>{{ block.settings.body }}</span>
+    </div>
+   {% endfor %}
+  </div>
+ </div>
+</flying-message>
+
+{% schema %}
+ {
+  "name": "Flying Message",
+  "class": "flying-message-wrap",
+  "settings": [
+   {
+    "type": "text",
+    "id": "title",
+    "label": "Flying Message Title",
+    "default": "Beneficios"
+   },
+   {
+    "type": "image_picker",
+    "id": "image",
+    "label": "Flying Message Image"
+   }
+  ],
+  "blocks": [
+   {
+    "type": "message",
+    "limit": 3,
+    "name": "Message",
+    "settings": [
+     {
+      "type": "text",
+      "id": "body",
+      "label": "Message Body"
+     },
+     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Message Image"
+     }
+    ]
+   }
+  ],
+  "presets": [
+   {
+    "name":"Flying Message"
+   }
+  ]
+ }
+{% endschema %}

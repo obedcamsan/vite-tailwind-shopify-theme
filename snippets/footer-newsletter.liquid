@@ -1,0 +1,66 @@
+
+<div class="title uppercase">{{ block_settings.block_title }}</div>
+<div class="body">{{ block_settings.body }}</div>
+
+<footer-newsletter>
+  {% form 'customer', id: 'footer-newsletter', class: 'footer-newsletter' %}
+    <div class="input-label email">
+      <input type='text' placeholder="email" id='emailAddress' name='contact[email]' aria-required='true'>
+      <div class="control">
+      <button type="submit">
+        {% render 'icons', icon: 'icon-angle', width: 14 %}
+      </button>
+      </div>
+    </div>
+    <div class="input-label checkbox">
+      <label for="terms_conditions">
+      <input type="checkbox" required id="terms_conditions">
+      {% if block_settings.terms_conditions_page and block_settings.terms_conditions_title %}    
+        <a href="{{ block_settings.terms_conditions_page.url }}">{{ block_settings.terms_conditions_title }}</a>
+      {% else %}
+      <span>{{ block_settings.terms_conditions_title }}</span>
+      {% endif %}
+      </label>
+    </div>
+    {% if block_settings.category_options %}
+      {% assign category_options = block_settings.category_options |  split: ', ' %}
+      <div class="input-label radio">
+      {% for category_option in category_options %}    
+        <label for="newsletter-genero-{{ category_option | handle }}">
+        <input value="newsletter-genero-{{ category_option | handleize }}" type="{{ block_settings.category_option_type }}" name="tags-option" id="newsletter-genero-{{ category_option | handle }}">
+        <span>{{ category_option }}</span>
+        </label>
+      {% endfor %}
+      </div>
+    {% endif %}
+
+    <input type='hidden' id='customer-tags' name='contact[tags]'>
+
+    <div class="footer-newsletter-response">
+      {%- if form.posted_successfully? -%}
+      <h2 class='form-status form-status-list form__message' tabindex='-1' autofocus>
+        {% render 'icons', icon: 'icon-success' %}
+        Thanks for contacting us. We'll get back to you as soon as possible.
+      </h2>
+      {%- elsif form.errors -%}
+      <div class='form-status form-status-list form__message'>
+      {% render 'icons', icon: 'icon-error' %}
+      <span>Please adjust the following:</span>   
+      {% if form.errors %}
+      <ul class='form-status-list caption-large' role='list'>
+        <li>
+          <a href='#footer-newsletter-email' class='link'>
+            {{ form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}
+          </a>
+        </li>
+      </ul>   
+      {% endif %}
+      </div>
+    {%- endif -%}
+    </div>  
+  {% endform %}
+</footer-newsletter>
+
+</div>
+<div class="footer_block newsletter-separator" >   

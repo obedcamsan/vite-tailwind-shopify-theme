@@ -1,0 +1,185 @@
+.featured-collection {
+ display: flex;
+ flex-direction: column;
+ width: 100%;
+ gap: var(--description-gap);
+}
+
+.featured-collection.flex-row {
+ flex-direction: row;
+ padding: 0 var(--description-gap);
+}
+
+.featured-collection .collection-title {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ width: calc(100% - 100px);
+ margin: 0 auto;
+}
+
+.featured-collection .collection-title.items-center {
+ align-items: center;
+}
+
+.featured-collection .collection-title.items-end {
+ align-items: flex-end;
+}
+
+.featured-collection .collection-title.row {
+ width: 100%;
+}
+
+.featured-collection .collection-title .title {
+ display: flex;
+}
+
+.featured-collection .collection-title .collection-description {
+ display: flex;
+}
+
+.featured-collection .collection-wrap {
+ display: flex;
+ width: 100%;
+}
+
+product-recommendations, .product-recommendations {
+ max-width: 1200px;
+ width: 100%;
+ display: flex;
+ margin-left: auto;
+ margin-right: auto;
+}
+
+.featured-collection .collection-wrap.desktop-slider .collection-dots {
+ width: 100%;
+ display: flex;
+ padding: 1rem;
+ align-items: center;
+ justify-content: center;
+ gap: 10px;
+}
+
+.featured-collection .collection-wrap.desktop-slider .collection-dots .dot {
+ background: #f7f3f2;
+ border: 1px solid #9bc3c5;
+ border-radius: 50%;
+ cursor: pointer;
+ height: 12px;
+ transition: background .3s;
+ width: 12px;
+}
+
+.featured-collection .collection-wrap.desktop-slider .collection-dots .dot.active {
+ background: #9bc3c5;
+}
+
+.featured-collection .collection-wrap.desktop-slider {
+ width: calc(100% - 100px);
+ margin: 0 auto;
+ display: flex;
+ position: relative;
+ flex-wrap: wrap;
+ list-style: none;
+}
+
+.featured-collection .collection-wrap.desktop-slider .carousel-controls {
+ position: absolute;
+ top: 50%;
+ transform: translate(-50px, -50%);
+ display: flex;
+ justify-content: space-between;
+ width: calc(100% + 100px);
+ z-index: 30;
+}
+
+.featured-collection .collection-wrap.no-desktop-slider .carousel-controls {
+ display: none;
+}
+
+.featured-collection .collection-wrap.desktop-slider .carousel-controls .carousel-button {
+ background: #e5e5e5;
+ cursor: pointer;
+ border-radius: 100%;
+ height: 100%;
+ aspect-ratio: 1;
+ width: 40px;
+ border: 1px solid #b6b6b6;
+ opacity: 0.5;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+.featured-collection .collection-wrap .products-grid {
+ display: grid;
+ grid-template-columns: repeat(var(--products-per-row), 1fr);
+ gap: 10px;
+ width: 100%;
+}
+
+.featured-collection .collection-wrap.desktop-slider .products-grid {
+ display: flex;
+ overflow: hidden;
+ position: relative;
+ width: 100%;
+ flex-wrap: nowrap;
+ flex-direction: row;
+ gap: 0;
+}
+
+.featured-collection .collection-wrap .products-grid .product-item {
+ display: flex;
+ padding: 5px;
+}
+
+.featured-collection .collection-wrap.desktop-slider .products-grid .product-item {
+ min-width: calc(100% / var(--products-per-row));
+ transition: transform 0.5s ease;
+ display: flex;
+ padding: 0 5px;
+ flex-direction: column;
+}
+
+.featured-collection.flex-row .collection-title, .featured-collection.flex-row collection-slider.collection-wrap.desktop-slider {
+ width: 50%;
+ display: flex;
+}
+
+.featured-collection.flex-row .collection-title {
+ justify-content: center;
+}
+
+.featured-collection.flex-row .collection-wrap.desktop-slider .carousel-controls {
+ display: none;
+}
+
+.featured-collection .collection-wrap .collection-dots {
+ display: none;
+}
+
+@media (max-width: 990px) {
+ .featured-collection {
+  padding: 0 1rem;
+  gap: var(--mobile-description-gap);
+ }
+ .featured-collection .collection-wrap .products-grid {
+  grid-template-columns: repeat(var(--products-per-row-mobile), 1fr);
+ } 
+ .featured-collection .collection-wrap.desktop-slider .products-grid .product-item {
+  min-width: calc(100% / var(--products-per-row-mobile));
+ }
+ .featured-collection .collection-wrap.desktop-slider {
+  width: 100%;
+ }
+
+ .featured-collection .collection-wrap.desktop-slider .carousel-controls {
+  display: none;
+ }
+ .featured-collection.flex-row {
+  flex-direction: column;
+ }
+ .featured-collection.flex-row .collection-title, .featured-collection.flex-row collection-slider.collection-wrap.desktop-slider {
+  width: 100%;
+ }
+}

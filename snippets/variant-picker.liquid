@@ -1,0 +1,32 @@
+{% assign first_variant_id_available = product.first_available_variant.id  %}
+{% for option in product.options_with_values %}
+ <div class="variant-option">
+   <h4 class="text-lg font-semibold text-gray-800 mb-2">{{ option.name }}</h4>
+   <div class="variant-options-group flex flex-wrap gap-4">
+     {% for value in option.values %}
+       <label class="flex items-center space-x-2 cursor-pointer" data-id="{{ value.variant.id }}" {% unless value.variant.available %} no-available  {% endunless %}>
+         <input 
+           type="radio" 
+           name="option-{{ option.position }}" 
+           value="{{ value.variant.id }}" 
+           class="hidden peer variant-radio {% unless value.variant.available %} no-available {% endunless %}"
+           {% unless value.variant.available %} no-available disabled {% endunless %}
+           {% if first_variant_id_available == value.variant.id %} checked {% endif %}
+           {% if form_id %}form="{{form_id}}"{% endif %}
+           data-option="{{ option.name }}"
+         />
+         <span>
+          {{ value }}
+          <small variant-price></small>
+         </span>
+       </label>
+     {% endfor %}
+   </div>
+ </div>
+{% endfor %}
+
+<products-variants-json>
+ <script products-variants-json type="data/json">
+ {{ product.variants | json }}
+ </script>
+</products-variants-json>
